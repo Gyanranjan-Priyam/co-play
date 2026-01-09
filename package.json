@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "NODE_ENV=production node server.mjs",
     "start:next": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
