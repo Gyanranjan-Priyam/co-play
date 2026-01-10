@@ -9,6 +9,7 @@ import { RealtimeSync } from "@/components/dashboard/realtime-sync";
 import { CreateRoomModal } from "@/components/dashboard/create-room-modal";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 export default async function DashboardLayoutWrapper({
   children,
@@ -20,7 +21,7 @@ export default async function DashboardLayoutWrapper({
   });
 
   if (!session?.user) {
-    return null;
+    redirect("/login");
   }
 
   return (

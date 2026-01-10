@@ -5,6 +5,7 @@ import { Invitations } from "@/components/dashboard/invitations"
 import { RecentlyPlayed } from "@/components/dashboard/recently-played"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
+import { redirect } from "next/navigation"
 import { prisma } from "@/lib/db"
 
 export default async function Page() {
@@ -13,7 +14,7 @@ export default async function Page() {
   })
 
   if (!session?.user) {
-    return null
+    redirect("/login")
   }
 
   // Fetch user's rooms

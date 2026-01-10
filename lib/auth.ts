@@ -61,8 +61,13 @@ export const auth = betterAuth({
         defaultCookieAttributes: {
             sameSite: "lax",
             secure: process.env.NODE_ENV === "production",
+            path: "/",
         },
     },
+    trustedOrigins: [
+        env.BETTER_AUTH_URL,
+        ...(process.env.NODE_ENV === "development" ? ["http://localhost:3000"] : []),
+    ],
     // Configure redirects
     redirects: {
         signInRedirect: "/dashboard",
