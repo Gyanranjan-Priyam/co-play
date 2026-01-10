@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { auth } from "@/lib/auth";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Protected routes that require authentication
@@ -11,14 +12,29 @@ export function middleware(request: NextRequest) {
   );
 
   if (isProtectedRoute) {
-    // Check for auth session cookie (better-auth uses this)
-    const sessionCookie = request.cookies.get("better-auth.session_token");
+    // Check for auth session using Better Auth
+    const session = await auth.api.getSession({
+      headers: request.headers,
+    });
 
-    if (!sessionCookie) {
+    if (!session) {
       // Redirect to login if no session
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(url);
+    }
+  }
+
+  // Redirect authenticated users away from login page
+  if (pathname === "/login") {
+    const session = await auth.api.getSession({
+      headers: request.headers,
+    });
+
+    if (session) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/dashboard";
       return NextResponse.redirect(url);
     }
   }
