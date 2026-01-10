@@ -4,6 +4,11 @@ import type { NextRequest } from "next/server";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Don't run middleware on auth routes to avoid interfering with OAuth flow
+  if (pathname.startsWith("/auth") || pathname.startsWith("/login")) {
+    return NextResponse.next();
+  }
+
   // Protected routes that require authentication
   const protectedRoutes = ["/dashboard"];
   const isProtectedRoute = protectedRoutes.some((route) =>

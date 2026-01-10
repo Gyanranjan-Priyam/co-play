@@ -16,13 +16,8 @@ export function LoginForm() {
 
   async function signInWithGithub() {
     startGithubTransition(async () => {
-      const callbackURL = typeof window !== 'undefined' 
-        ? `${window.location.origin}/auth/callback`
-        : '/auth/callback';
-      
       await authClient.signIn.social({
         provider: "github",
-        callbackURL,
         fetchOptions: {
           onSuccess: () => {
             toast.success("Redirecting for signed in with Github!");
@@ -36,13 +31,8 @@ export function LoginForm() {
   }
   async function signInWithGoogle() {
     startGoogleTransition(async () => {
-      const callbackURL = typeof window !== 'undefined' 
-        ? `${window.location.origin}/auth/callback`
-        : '/auth/callback';
-      
       await authClient.signIn.social({
         provider: "google",
-        callbackURL,
         fetchOptions: {
           onSuccess: () => {
             toast.success("Redirecting for signed in with Google!");
@@ -56,13 +46,8 @@ export function LoginForm() {
   }
   async function signInWithDiscord() {
     startDiscordTransition(async () => {
-      const callbackURL = typeof window !== 'undefined' 
-        ? `${window.location.origin}/auth/callback`
-        : '/auth/callback';
-      
       await authClient.signIn.social({
         provider: "discord",
-        callbackURL,
         fetchOptions: {
           onSuccess: () => {
             toast.success("Redirecting for signed in with Discord!");
