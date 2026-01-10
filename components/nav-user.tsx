@@ -7,6 +7,8 @@ import {
   IconNotification,
   IconUserCircle,
 } from "@tabler/icons-react"
+import { authClient } from "@/lib/auth-client"
+import { toast } from "sonner"
 
 import {
   Avatar,
@@ -99,8 +101,15 @@ export function NavUser({
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() => {
-                window.location.href = '/api/auth/sign-out'
+              onClick={async () => {
+                try {
+                  await authClient.signOut()
+                  toast.success("Logged out successfully")
+                  window.location.href = "/login"
+                } catch (error) {
+                  console.error("Logout error:", error)
+                  toast.error("Failed to log out. Please try again.")
+                }
               }}
             >
               <IconLogout />

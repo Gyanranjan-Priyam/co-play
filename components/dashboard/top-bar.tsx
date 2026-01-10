@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { Search, Bell, Settings, LogOut, User as UserIcon } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -113,7 +115,19 @@ export function TopBar({ user }: TopBarProps) {
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive">
+              <DropdownMenuItem
+                className="text-destructive"
+                onClick={async () => {
+                  try {
+                    await authClient.signOut()
+                    toast.success("Logged out successfully")
+                    window.location.href = "/login"
+                  } catch (error) {
+                    console.error("Logout error:", error)
+                    toast.error("Failed to log out. Please try again.")
+                  }
+                }}
+              >
                 <LogOut className="mr-2 h-4 w-4" />
                 Log out
               </DropdownMenuItem>

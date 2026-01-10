@@ -31,6 +31,7 @@ export const auth = betterAuth({
     database: prismaAdapter(prisma, {
         provider: "postgresql", // or "mysql", "sqlite", ...etc
     }),
+    baseURL: env.BETTER_AUTH_URL,
     socialProviders: {
         github: {
             clientId: env.AUTH_GITHUB_CLIENT_ID,
@@ -57,6 +58,10 @@ export const auth = betterAuth({
     advanced: {
         useSecureCookies: process.env.NODE_ENV === "production",
         cookiePrefix: "better-auth",
+        defaultCookieAttributes: {
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+        },
     },
     // Configure redirects
     redirects: {
