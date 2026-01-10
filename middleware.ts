@@ -4,29 +4,23 @@ import type { NextRequest } from "next/server";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Check for Better Auth session cookie
-  const sessionToken = request.cookies.get("better-auth.session_token");
-  const hasSession = !!sessionToken;
-
   // Protected routes that require authentication
   const protectedRoutes = ["/dashboard"];
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathname.startsWith(route)
   );
 
-  if (isProtectedRoute && !hasSession) {
-    // Redirect to login if no session
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.searchParams.set("callbackUrl", pathname);
-    return NextResponse.redirect(url);
-  }
+  if (isProtectedRoute) {
+    // Check for auth session cookie (better-auth uses this)
+    const sessionCookie = request.cookies.get("better-auth.session_token");
 
-  // Redirect authenticated users away from login page
-  if (pathname === "/login" && hasSession) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
+    if (!sessionCookie) {
+      // Redirect to login if no session
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(url);
+    }
   }
 
   return NextResponse.next();
