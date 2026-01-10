@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { auth } from "@/lib/auth";
 
-export async function middleware(request: NextRequest) {
+export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Check for Better Auth session cookie
+  const sessionToken = request.cookies.get("better-auth.session_token");
+  const hasSession = !!sessionToken;
 
   // Protected routes that require authentication
   const protectedRoutes = ["/dashboard"];
@@ -11,32 +14,19 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith(route)
   );
 
-  if (isProtectedRoute) {
-    // Check for auth session using Better Auth
-    const session = await auth.api.getSession({
-      headers: request.headers,
-    });
-
-    if (!session) {
-      // Redirect to login if no session
-      const url = request.nextUrl.clone();
-      url.pathname = "/login";
-      url.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(url);
-    }
+  if (isProtectedRoute && !hasSession) {
+    // Redirect to login if no session
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(url);
   }
 
   // Redirect authenticated users away from login page
-  if (pathname === "/login") {
-    const session = await auth.api.getSession({
-      headers: request.headers,
-    });
-
-    if (session) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/dashboard";
-      return NextResponse.redirect(url);
-    }
+  if (pathname === "/login" && hasSession) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    return NextResponse.redirect(url);
   }
 
   return NextResponse.next();
