@@ -18,7 +18,7 @@ export function LoginForm() {
     startGithubTransition(async () => {
       await authClient.signIn.social({
         provider: "github",
-        callbackURL: "/auth/callback",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             toast.success("Redirecting for signed in with Github!");
@@ -34,7 +34,7 @@ export function LoginForm() {
     startGoogleTransition(async () => {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/auth/callback",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             toast.success("Redirecting for signed in with Google!");
@@ -50,7 +50,7 @@ export function LoginForm() {
     startDiscordTransition(async () => {
       await authClient.signIn.social({
         provider: "discord",
-        callbackURL: "/auth/callback",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             toast.success("Redirecting for signed in with Discord!");
